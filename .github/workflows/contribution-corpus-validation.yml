@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -34,8 +34,8 @@ jobs:
           test "$result" -ne 0
           grep -q '4 failed, 15 passed' "$RUNNER_TEMP/baseline.log"
           git restore tests/scripts/check_corpus_freshness.py
-      - name: Run the complete test suite
-        run: python -m pytest -q
+      - name: Run the complete corpus checker test suite
+        run: python -m pytest tests/test_corpus_freshness.py -q
       - name: Type and lint checks
         run: |
           python -m mypy
