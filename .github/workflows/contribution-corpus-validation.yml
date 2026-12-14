@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 3
+          fetch-depth: 10
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
@@ -34,8 +34,8 @@ jobs:
           test "$result" -ne 0
           grep -q '4 failed, 15 passed' "$RUNNER_TEMP/baseline.log"
           git restore tests/scripts/check_corpus_freshness.py
-      - name: Run the complete corpus checker test suite
-        run: python -m pytest tests/test_corpus_freshness.py -q
+      - name: Run the complete test suite
+        run: python -m pytest -q
       - name: Type and lint checks
         run: |
           python -m mypy
